@@ -21,5 +21,9 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // Data contoh halaman Pengajuan LPJ / LAK (bisa dijalankan sendiri:
+        // php artisan db:seed --class=PengajuanSeeder)
+        $this->call(PengajuanSeeder::class);
     }
 }

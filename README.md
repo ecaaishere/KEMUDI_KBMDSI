@@ -56,3 +56,82 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
+# KEMUDI — Pengajuan & Verifikasi LPJ / LAK
+
+Aplikasi Laravel untuk pengajuan dokumen LPJ/LAK dan pemantauan alur verifikasi berjenjang. Tampilan mengikuti gambar referensi: sidebar, topbar, ringkasan statistik, formulir pengajuan, dan kartu riwayat verifikasi.
+
+## Teknologi
+
+- PHP 8.3 atau lebih baru
+- Laravel 13
+- MySQL / MariaDB (Laragon)
+- Tailwind CSS 4 dan Vite
+
+## Menjalankan di Laragon (Windows)
+
+1. Ekstrak folder proyek ke `C:\laragon\www\kemudi`.
+2. Jalankan Laragon, lalu Start All.
+3. Buat database MySQL bernama **`kemudi`** melalui HeidiSQL, phpMyAdmin, atau DBeaver.
+4. Buka terminal pada folder proyek dan jalankan:
+
+   ```bash
+   composer install
+   copy .env.example .env
+   php artisan key:generate
+   ```
+
+5. Pastikan konfigurasi database di `.env` sesuai Laragon. Default proyek:
+
+   ```env
+   APP_NAME=KEMUDI
+   APP_URL=http://kemudi.test
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=kemudi
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+6. Jalankan migrasi dan data contoh:
+
+   ```bash
+   php artisan migrate --seed
+   ```
+
+7. Pasang dependency frontend dan build asset:
+
+   ```bash
+   npm install
+   npm run build
+   ```
+
+8. Buka **http://kemudi.test**. Laragon biasanya membuat virtual host `.test` otomatis untuk folder di `www`. Jika belum aktif, klik **Menu > www > kemudi** atau aktifkan Auto Virtual Hosts, kemudian restart Laragon.
+
+## Fitur
+
+- **Create:** mengirim pengajuan LPJ/LAK dengan validasi dan unggah PDF (maks. 25 MB).
+- **Read:** ringkasan statistik, daftar riwayat, pencarian program kerja, filter status, dan pagination.
+- **Update:** unggah ulang dokumen ketika status pengajuan adalah revisi.
+- **Delete:** menghapus pengajuan yang belum disahkan. Pengajuan selesai dilindungi dari penghapusan.
+- Pratinjau PDF dan unduh berkas.
+- Sidebar mobile dengan tombol menu, overlay, dan tombol Escape.
+- Area unggah mendukung klik serta drag-and-drop.
+
+## Data contoh
+
+Seeder `PengajuanSeeder` menyiapkan 18 data contoh (14 selesai, 3 verifikasi, 1 revisi) agar statistik dan kartu riwayat langsung terisi seperti referensi. Untuk mengulang data contoh dari awal:
+
+```bash
+php artisan db:seed --class=PengajuanSeeder
+```
+
+> Perhatian: seeder tersebut menghapus seluruh data pada tabel `pengajuans` sebelum membuat ulang data contoh. Jangan jalankan ulang pada database produksi yang sudah berisi data asli.
+
+## Catatan
+
+- Profil pengguna dan beberapa menu navigasi masih berupa data tampilan statis karena autentikasi serta modul lain belum termasuk ruang lingkup halaman ini.
+- File contoh panduan dan SOP tersedia di `public/docs/`. Ganti dengan dokumen resmi sebelum digunakan secara operasional.
+- Jangan commit file `.env`, `vendor/`, `node_modules/`, atau kredensial database ke GitHub.
