@@ -2,3 +2,11 @@
 @media(max-width:1100px){.sidebar{width:225px}.main-area{margin-left:225px}.content{padding:22px 18px}.stats-grid{gap:10px}.sop-actions .btn{padding:8px 10px}.sop-copy p{max-width:550px}th,td{padding-left:12px;padding-right:12px}.progress{width:85px}}
 @media(max-width:800px){.sidebar{transform:translateX(-100%);transition:transform .2s;box-shadow:8px 0 25px #12243a20}.sidebar.show{transform:translateX(0)}.main-area{margin-left:0}.mobile-menu{display:block;border:0;background:none;font-size:20px;color:#52647e}.topbar{padding:0 15px;gap:10px}.global-search{margin-right:auto;width:min(48vw,260px)}.content{padding:20px 14px}.page-heading{align-items:flex-start;flex-direction:column;margin-bottom:22px}.heading-actions{width:100%}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:20px}.sop-banner{align-items:flex-start;flex-wrap:wrap;margin-bottom:20px}.sop-copy{flex-basis:calc(100% - 60px)}.sop-actions{margin-left:54px}.table-tools{flex-direction:column}.table-search{width:100%;height:36px}.tool-selects{width:100%}.tool-selects select{flex:1;max-width:none;height:36px}.btn-filter{display:block}.table-wrap{overflow-x:auto}table{min-width:980px}.table-footer{gap:12px;flex-wrap:wrap}.user-mini b{display:none}}
 @media(max-width:480px){.topbar{height:52px}.global-search{width:auto;flex:1}.user-mini{padding-left:10px}.content{padding:16px 10px}.page-heading h1{font-size:19px}.page-heading p{line-height:1.5}.heading-actions .btn{flex:1;padding:9px 8px;font-size:10px}.heading-actions .btn span{white-space:normal}.stats-grid{gap:8px}.stat-card{padding:11px;min-height:105px}.stat-card strong{font-size:22px}.stat-top{font-size:8px}.stat-card small{font-size:9px}.sop-banner{padding:13px;gap:10px}.sop-copy>div{font-size:11px}.sop-copy p{font-size:9px}.sop-actions{margin-left:0;width:100%}.sop-actions .btn{flex:1;font-size:10px}.division-tabs{padding:9px}.table-tools{padding:10px}.tool-selects{flex-wrap:wrap}.tool-selects select{min-width:calc(50% - 5px);font-size:10px}.table-footer{font-size:10px;padding:10px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.modal{padding:17px}.modal-actions .btn{font-size:11px}}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
