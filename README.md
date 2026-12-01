@@ -1,58 +1,67 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# KEMUDI — Kas & Keuangan KBMDSI IMAGINERA
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Dashboard kas dan keuangan berbasis Laravel 13 + Blade + SQLite. UI mengikuti referensi desain yang diberikan, dengan layout desktop/mobile dan CRUD transaksi yang tersimpan di database.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Ringkasan pemasukan, pengeluaran, dan saldo otomatis dari transaksi.
+- Filter transaksi berdasarkan jenis (semua, masuk, keluar), periode, dan pencarian.
+- Tambah, edit, dan hapus transaksi (validasi server-side).
+- Grafik arus kas mingguan berdasarkan transaksi pada periode yang dipilih.
+- Layout responsif dengan navigasi mobile.
+- Seeder berisi data contoh agar dashboard langsung terisi.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Kebutuhan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.3+ dengan ekstensi `pdo_sqlite` dan `sqlite3`.
+- Composer 2.
+- Node.js 20+ dan npm (opsional; source frontend juga tersedia di `public/css` dan `public/js`, sehingga Vite tidak wajib untuk menjalankan halaman).
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Menjalankan secara lokal
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Salin `.env.example` menjadi `.env` terlebih dahulu (Windows PowerShell: `Copy-Item .env.example .env`; macOS/Linux: `cp .env.example .env`), lalu jalankan `php artisan key:generate`.
 
-## Contributing
+Pastikan `.env` menggunakan SQLite:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```env
+DB_CONNECTION=sqlite
+```
 
-## Code of Conduct
+Buat database SQLite bila belum tersedia, lalu jalankan migrasi dan data contoh:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Buat file database kosong (Windows PowerShell: `New-Item -ItemType File -Path database/database.sqlite -Force`; macOS/Linux: `touch database/database.sqlite`), kemudian jalankan:
 
-## Security Vulnerabilities
+```bash
+php artisan migrate --seed
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Buka `http://127.0.0.1:8000`.
 
-## License
+## Frontend (opsional)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+File yang dijalankan langsung oleh halaman ada di `public/css/app.css` dan `public/js/app.js`. Source yang dapat dikembangkan ada di `resources/css/app.css` dan `resources/js/app.js`.
+
+Jika ingin menggunakan Vite saat pengembangan:
+
+```bash
+npm install
+npm run dev
+```
+
+Untuk build produksi:
+
+```bash
+npm run build
+```
+
+## Catatan
+
+- Data contoh dibuat oleh `DatabaseSeeder` dan dapat dimuat ulang dengan `php artisan migrate:fresh --seed` (perintah ini menghapus data database yang ada).
+- Halaman QRIS dan iuran pengurus pada referensi saat ini berupa komponen tampilan contoh. CRUD transaksi kas sudah terhubung ke database.
+- File `.env`, `vendor`, `node_modules`, dan database lokal tidak perlu di-commit ke GitHub.
