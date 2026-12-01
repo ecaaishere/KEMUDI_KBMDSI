@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PengajuanController;
 use App\Http\Controllers\KasTransactionController;
 use App\Http\Controllers\Auth\AuthController;
@@ -24,8 +25,11 @@ Route::middleware('guest')->group(function () {
 // =====================================
 Route::middleware('auth')->group(function () {
 
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    // DASHBOARD
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
 
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     // PENGAJUAN LPJ / LAK
     Route::resource('pengajuan', PengajuanController::class)
         ->only(['index', 'store', 'update', 'destroy']);
