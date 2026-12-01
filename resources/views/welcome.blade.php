@@ -23,21 +23,87 @@
             <span><strong>KEMUDI</strong><small>Kabinet Imaginera 2026/2027</small></span>
         </a>
         <div class="nav-label">NAVIGASI UTAMA</div>
-        <nav class="side-nav">
-            <a href="#dashboard"><span class="nav-icon">▦</span>Dashboard</a>
-            <a href="#proker"><span class="nav-icon">▢</span>Manajemen Proker <em>12</em></a>
-            <a class="active" href="{{ route('kas.index') }}"><span class="nav-icon">▱</span>Kas & Keuangan</a>
-            <a href="#pengajuan"><span class="nav-icon">▤</span>Pengajuan LPJ / LAK</a>
-            <a href="#profil"><span class="nav-icon">♙</span>Halaman Profil</a>
-        </nav>
-        <div class="sidebar-user"><div class="avatar">JP</div><span><b>Jason Pratama</b><small>Bendahara 1 BPH</small></span></div>
+        <nav style="display: flex; flex-direction: column; gap: 6px; padding: 0 12px;">
+    <!-- Dashboard -->
+    <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; text-decoration: none; color: #475569; font-size: 14px; font-weight: 500;">
+        <svg width="18" height="18" style="flex-shrink: 0;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>Dashboard</span>
+    </a>
+
+    <!-- Manajemen Proker -->
+    <a href="#" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 10px; text-decoration: none; color: #475569; font-size: 14px; font-weight: 500;">
+        <span style="display: flex; align-items: center; gap: 12px;">
+            <svg width="18" height="18" style="flex-shrink: 0;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            <span>Manajemen Proker</span>
+        </span>
+        <span style="background-color: #f1f5f9; color: #64748b; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;">12</span>
+    </a>
+
+    <!-- Kas & Keuangan (Aktif) -->
+    <a href="{{ route('kas.index') }}" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; text-decoration: none; background-color: #14532d; color: #ffffff; font-size: 14px; font-weight: 600;">
+        <svg width="18" height="18" style="flex-shrink: 0;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <path stroke-linecap="round" d="M2 10h20M6 15h4" />
+        </svg>
+        <span>Kas & Keuangan</span>
+    </a>
+
+    <!-- Pengajuan LPJ / LAK -->
+    <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; text-decoration: none; color: #475569; font-size: 14px; font-weight: 500;">
+        <svg width="18" height="18" style="flex-shrink: 0;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+        </svg>
+        <span>Pengajuan LPJ / LAK</span>
+    </a>
+
+    <!-- Halaman Profil -->
+    <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; text-decoration: none; color: #475569; font-size: 14px; font-weight: 500;">
+        <svg width="18" height="18" style="flex-shrink: 0;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span>Halaman Profil</span>
+    </a>
+</nav>
+        <div class="mt-auto p-4">
+    <div class="flex items-center gap-3 p-3 rounded-xl border border-gray-200 bg-white">
+        <img src="{{ asset('images/jason-pratama.jpg') }}" alt="Jason Pratama" class="w-10 h-10 rounded-full object-cover shrink-0" style="width: 40px; height: 40px;">
+        <div class="min-w-0">
+            <p class="text-sm font-semibold text-gray-900 truncate">Jason Pratama</p>
+            <p class="text-xs text-gray-500 truncate">Bendahara 1 BPH</p>
+        </div>
+    </div>
+</div>
     </aside>
 
     <main class="main-area">
         <header class="topbar">
             <button class="mobile-menu" id="mobileMenu" aria-label="Buka navigasi">☰</button>
             <form class="search-box" method="GET" action="{{ route('kas.index') }}"><span>⌕</span><input name="search" value="{{ $search }}" placeholder="Cari program kerja, bukti kas..."></form>
-            <div class="top-actions"><button class="bell" aria-label="Notifikasi">♧<i></i></button><div class="top-user"><div class="avatar small">JP</div><b>Jason Pratama</b></div></div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+    <!-- Ikon Bel Notifikasi -->
+    <button type="button" style="position: relative; background: none; border: none; padding: 6px; cursor: pointer; color: #64748b; display: flex; align-items: center;">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+        </svg>
+        <span style="position: absolute; top: 5px; right: 6px; width: 7px; height: 7px; background-color: #ef4444; border-radius: 50%;"></span>
+    </button>
+
+    <!-- Pembatas & Profil Jason Pratama -->
+    <div style="display: flex; align-items: center; gap: 10px; padding-left: 16px; border-left: 1px solid #e2e8f0;">
+        <img src="{{ asset('images/jason-pratama.jpg') }}" alt="Jason Pratama" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+        <span style="font-size: 14px; font-weight: 600; color: #1e293b;">Jason Pratama</span>
+    </div>
+</div>
         </header>
 
         <div class="page-content">
@@ -71,8 +137,34 @@
                     </article>
                 </div>
                 <aside class="right-column">
-                    <article class="panel dues-panel"><div class="dues-heading"><div><h2>Iuran Pengurus</h2><p>Target: <b>Rp 60.000 / pengurus.</b></p></div><span class="month-tag">MEI 2026</span></div><div class="dues-progress"><div class="dues-count"><b>41 / 50 Pengurus</b><strong>82%</strong></div><div class="progress"><span style="width:82%"></span></div><div class="dues-foot"><span>Terkumpul: <b>Rp 2.46M</b></span><span>Sisa: <b>Rp 540K</b></span></div></div><div class="member-list"><div><b>Rani Pratama</b><span class="paid">✓ Lunas</span></div><div><b>Luna Arabela</b><span class="paid">✓ Lunas</span></div><div><b>Bagas Raditya</b><span class="unpaid">Belum</span></div></div></article>
-                    <article class="panel qris-panel"><div class="qris-card"><div><h3>QRIS KBMDSI</h3><p>BCA, GoPay, OVO, Mandiri</p></div><div class="fake-qr" aria-label="Ilustrasi QRIS"><div class="finder one"></div><div class="finder two"></div><div class="finder three"></div><div class="qr-dots"></div><span>✓</span></div></div></article>
+                   <article class="panel dues-panel">
+    <div class="dues-heading">
+        <div>
+            <h2>Iuran Pengurus</h2>
+            <p>Target: <b>Rp 60.000 / pengurus.</b></p>
+        </div>
+        <span class="month-tag">
+    {{ request('period') === 'all' ? 'SEMUA PERIODE' : strtoupper(\Carbon\Carbon::parse(request('period', '2026-12') . '-01')->locale('id')->translatedFormat('F Y')) }}
+</span>
+    </div>
+    <div class="dues-progress">
+        <div class="dues-count"><b>41 / 50 Pengurus</b><strong>82%</strong></div>
+        <div class="progress"><span style="width:82%"></span></div>
+        <div class="dues-foot"><span>Terkumpul: <b>Rp 2.46M</b></span><span>Sisa: <b>Rp 540K</b></span></div>
+    </div>
+    <div class="member-list">
+        <div><b>Rani Pratama</b><span class="paid">✓ Lunas</span></div>
+        <div><b>Luna Arabela</b><span class="paid">✓ Lunas</span></div>
+        <div><b>Bagas Raditya</b><span class="unpaid">Belum</span></div>
+    </div>
+</article>
+                    <div class="bg-white rounded-2xl border border-gray-200 p-6 flex items-center justify-between gap-4">
+    <div>
+        <h3 class="text-base font-semibold text-gray-900">QRIS KBMDSI</h3>
+        <p class="text-xs text-gray-500 mt-1">BCA, GoPay, OVO, Mandiri</p>
+    </div>
+    <img src="{{ asset('images/qris-kbmdsi.png') }}" alt="QRIS KBMDSI" class="w-28 h-28 object-contain shrink-0" style="width: 112px; height: 112px;">
+</div>
                 </aside>
             </section>
         </div>
@@ -129,96 +221,6 @@
                     @endauth
                 </nav>
             @endif
-        </header>
-        <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
-            <main class="flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row">
-                <div class="text-[13px] leading-[20px] flex-1 p-6 pb-6 lg:p-20 lg:pb-10 bg-white dark:bg-[#161615] dark:text-[#EDEDEC] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d] rounded-bl-lg rounded-br-lg lg:rounded-tl-lg lg:rounded-br-none">
-                    <h1 class="mb-1 font-medium">Let's get started</h1>
-                    <p class="mb-2 text-[#706f6c] dark:text-[#A1A09A]">With so many options available to you,<br /> we suggest you start with the following:</p>
-                    <ul class="flex flex-col mb-4 lg:mb-6">
-                        <li class="flex items-center gap-4 py-2 relative before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A] before:top-1/2 before:bottom-0 before:left-[0.4rem] before:absolute">
-                            <span class="relative py-1 bg-white dark:bg-[#161615]">
-                                <span class="flex items-center justify-center rounded-full bg-[#FDFDFC] dark:bg-[#161615] shadow-[0px_0px_1px_0px_rgba(0,0,0,0.03),0px_1px_2px_0px_rgba(0,0,0,0.06)] w-3.5 h-3.5 border dark:border-[#3E3E3A] border-[#e3e3e0]">
-                                    <span class="rounded-full bg-[#dbdbd7] dark:bg-[#3E3E3A] w-1.5 h-1.5"></span>
-                                </span>
-                            </span>
-                            <span>
-                                Read the
-                                <a href="https://laravel.com/docs" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1">
-                                    <span>Documentation</span>
-                                    <svg
-                                        width="10"
-                                        height="11"
-                                        viewBox="0 0 10 11"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        class="w-2.5 h-2.5"
-                                    >
-                                        <path
-                                            d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
-                                            stroke="currentColor"
-                                            stroke-linecap="square"
-                                        />
-                                    </svg>
-                                </a>
-                            </span>
-                        </li>
-                        <li class="flex items-center gap-4 py-2 relative before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A] before:bottom-1/2 before:top-0 before:left-[0.4rem] before:absolute">
-                            <span class="relative py-1 bg-white dark:bg-[#161615]">
-                                <span class="flex items-center justify-center rounded-full bg-[#FDFDFC] dark:bg-[#161615] shadow-[0px_0px_1px_0px_rgba(0,0,0,0.03),0px_1px_2px_0px_rgba(0,0,0,0.06)] w-3.5 h-3.5 border dark:border-[#3E3E3A] border-[#e3e3e0]">
-                                    <span class="rounded-full bg-[#dbdbd7] dark:bg-[#3E3E3A] w-1.5 h-1.5"></span>
-                                </span>
-                            </span>
-                            <span>
-                                Watch video tutorials at
-                                <a href="https://laracasts.com" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1">
-                                    <span>Laracasts</span>
-                                    <svg
-                                        width="10"
-                                        height="11"
-                                        viewBox="0 0 10 11"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        class="w-2.5 h-2.5"
-                                    >
-                                        <path
-                                            d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
-                                            stroke="currentColor"
-                                            stroke-linecap="square"
-                                        />
-                                    </svg>
-                                </a>
-                            </span>
-                        </li>
-                    </ul>
-                    <ul class="flex gap-3 text-sm leading-normal">
-                        <li>
-                            <a href="https://cloud.laravel.com" target="_blank" class="inline-block dark:bg-[#eeeeec] dark:border-[#eeeeec] dark:text-[#1C1C1A] dark:hover:bg-white dark:hover:border-white hover:bg-black hover:border-black px-5 py-1.5 bg-[#1b1b18] rounded-sm border border-black text-white text-sm leading-normal">
-                                Deploy now
-                            </a>
-                        </li>
-                    </ul>
-
-                    <p class="mt-6 lg:mt-10 text-[#706f6c] dark:text-[#A1A09A]">
-                        v{{ app()->version() }}
-                        <a href="https://github.com/laravel/framework/blob/13.x/CHANGELOG.md" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1">
-                            <span>View changelog</span>
-                            <svg
-                                width="10"
-                                height="11"
-                                viewBox="0 0 10 11"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                                class="w-2.5 h-2.5"
-                            >
-                                <path
-                                    d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
-                                    stroke="currentColor"
-                                    stroke-linecap="square"
-                                />
-                            </svg>
-                        </a>
-                    </p>
-                </div>        
+        </header>   
 </body>
 </html>
