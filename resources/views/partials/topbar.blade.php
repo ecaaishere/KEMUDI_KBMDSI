@@ -1,6 +1,7 @@
+
 {{--
-    Bar atas (hamburger di HP + cari + notifikasi + profil). Di-include oleh layouts/app.blade.php.
-    Kolom cari mengirim ?q= ke halaman Pengajuan (mencari nama program kerja).
+    Bar atas (hamburger di HP + cari + notifikasi + profil + logout).
+    Di-include oleh layouts/app.blade.php.
 --}}
 <header class="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-line bg-white px-4 lg:pl-[29px] lg:pr-[21px]">
     <div class="flex min-w-0 flex-1 items-center gap-3">
@@ -27,9 +28,19 @@
 
         <span class="hidden h-[22px] w-px bg-[#e2e8f0] sm:block"></span>
 
+        {{-- Profil pengguna --}}
         <div class="flex items-center gap-2 sm:-ml-[3px]">
             <img src="{{ asset($user['avatar']) }}" alt="{{ $user['nama'] }}" class="size-5 rounded-full bg-slate-200 object-cover">
             <span class="hidden text-[11px] font-bold text-ink sm:block">{{ $user['nama'] }}</span>
         </div>
+
+        {{-- Tombol Logout --}}
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit"
+                    class="rounded-lg border border-red-200 px-3 py-1.5 text-[10px] font-semibold text-red-600 transition hover:bg-red-50">
+                Logout
+            </button>
+        </form>
     </div>
 </header>
