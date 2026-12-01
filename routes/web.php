@@ -1,5 +1,13 @@
-use App\Http\Controllers\Auth\AuthController;
+<?php
 
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\NotifikasiProkerController;
+use App\Http\Controllers\ProgramKerjaController;
+use Illuminate\Support\Facades\Route;
+
+// =====================================
+// AUTH (khusus tamu / belum login)
+// =====================================
 Route::middleware('guest')->group(function () {
     Route::get('/', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.store');
@@ -9,10 +17,35 @@ Route::middleware('guest')->group(function () {
     Route::post('/daftar', [AuthController::class, 'register'])->name('register.store');
 });
 
+// =====================================
+// SUDAH LOGIN (Staff & Pengurus)
+// =====================================
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // NOTIFIKASI PROGRAM KERJA
+    Route::get('/notifikasi/{notifikasiProker}', [NotifikasiProkerController::class, 'show'])
+        ->name('notifikasi.show');
+
+    Route::post('/notifikasi/{notifikasiProker}/dibaca', [NotifikasiProkerController::class, 'markAsRead'])
+        ->name('notifikasi.read');
 });
 
+// =====================================
+// KHUSUS PENGURUS
+// =====================================
 Route::middleware(['auth', 'pengurus'])->group(function () {
-    // Route Manajemen Proker diletakkan di sini
+
+    // MANAJEMEN PROGRAM KERJA
+    Route::get('/manajemen-proker', [ProgramKerjaController::class, 'index'])
+        ->name('program-kerja.index');
+
+    Route::post('/manajemen-proker', [ProgramKerjaController::class, 'store'])
+        ->name('program-kerja.store');
+
+    Route::put('/manajemen-proker/{programKerja}', [ProgramKerjaController::class, 'update'])
+        ->name('program-kerja.update');
+
+    Route::delete('/manajemen-proker/{programKerja}', [ProgramKerjaController::class, 'destroy'])
+        ->name('program-kerja.destroy');
 });
