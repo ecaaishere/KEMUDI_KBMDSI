@@ -5,6 +5,7 @@ use App\Http\Controllers\PengajuanController;
 use App\Http\Controllers\KasTransactionController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\NotifikasiProkerController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramKerjaController;
 use Illuminate\Support\Facades\Route;
 
@@ -45,6 +46,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/transaksi', [KasTransactionController::class, 'store'])->name('kas.store');
     Route::put('/transaksi/{transaction}', [KasTransactionController::class, 'update'])->name('kas.update');
     Route::delete('/transaksi/{transaction}', [KasTransactionController::class, 'destroy'])->name('kas.destroy');
+
+    // HALAMAN PROFIL
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::post('/profil/foto', [ProfileController::class, 'updatePhoto'])->name('profile.photo');
 
     // NOTIFIKASI PROGRAM KERJA
     Route::get('/notifikasi/{notifikasiProker}', [NotifikasiProkerController::class, 'show'])

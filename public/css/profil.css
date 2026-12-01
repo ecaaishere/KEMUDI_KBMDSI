@@ -1,0 +1,34 @@
+.pf-wrap{display:flex;min-height:100vh;background:#f4f7f4;font-family:'Plus Jakarta Sans',sans-serif;color:#14211a}
+.pf-side{width:260px;flex-shrink:0;background:#fff;border-right:1px solid #dfe6e0;padding:24px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px}
+.pf-brand{display:flex;gap:10px;align-items:center;padding-bottom:20px}
+.pf-brand img{width:44px;height:44px;object-fit:contain}
+.pf-brand span{display:block;font-size:12px;color:#5b6a61}
+.pf-side small{font-size:11px;letter-spacing:.06em;color:#7a8a80;margin:8px 8px 4px}
+.pf-side a{padding:12px 16px;border-radius:12px;font-size:14px;font-weight:500;color:#44524a;text-decoration:none}
+.pf-side a.on{background:#14532d;color:#fff;font-weight:600}
+.pf-main{flex:1;min-width:0}
+.pf-top{height:72px;background:#fff;border-bottom:1px solid #dfe6e0;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.pf-user{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px}
+.pf-body{max-width:1000px;margin:0 auto;padding:40px;display:flex;flex-direction:column;gap:24px}
+.pf-body h1{margin:0;font-size:32px;font-weight:800}
+.pf-sub{margin:4px 0 0;color:#5b6a61;font-size:14px}
+.pf-head,.pf-card{background:#fff;border:1px solid #dfe6e0;border-radius:16px;padding:28px}
+.pf-head{display:flex;align-items:center;gap:20px}
+.pf-id{flex:1}
+.pf-id strong{font-size:22px;margin-right:8px}
+.pf-id p{margin:6px 0 0;color:#44524a;font-size:14px}
+.pf-badge{font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px;background:#dcf5e3;color:#14532d;margin-right:4px}
+.pf-head form{text-align:right}
+.pf-head small{display:block;margin-top:6px;font-size:12px;color:#5b6a61}
+.pf-card h2{margin:0 0 16px;font-size:18px}
+.pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pf-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+.pf-card label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:#44524a;margin-bottom:8px}
+.pf-card input{width:100%;height:48px;box-sizing:border-box;padding:0 16px;border:1px solid #cfd8d1;border-radius:10px;font:14px 'Plus Jakarta Sans',sans-serif}
+.pf-card input.ro{background:#eef1ee;border-color:#e1e6e2;color:#44524a}
+.pf-act{display:flex;justify-content:flex-end;margin-top:20px}
+.pf-btn{height:46px;padding:0 24px;border:0;border-radius:10px;background:#14532d;color:#fff;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.pf-btn2{display:inline-flex;align-items:center;height:42px;padding:0 20px;box-sizing:border-box;border:1px solid #cfd8d1;border-radius:10px;background:#fff;color:#14211a;font:600 14px 'Plus Jakarta Sans',sans-serif;text-decoration:none;cursor:pointer}
+.pf-err{margin:6px 0 0;font-size:12px;color:#a8281a}
+.pf-ok{padding:12px 16px;border-radius:10px;background:#dcf5e3;color:#14532d;font-size:14px;font-weight:600}
+@media (max-width:800px){.pf-grid,.pf-grid3{grid-template-columns:1fr}.pf-side{display:none}.pf-head{flex-wrap:wrap}}
