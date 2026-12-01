@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\NotifikasiProkerController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramKerjaController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +23,12 @@ Route::middleware('guest')->group(function () {
 // =====================================
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // HALAMAN PROFIL
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::post('/profil/foto', [ProfileController::class, 'updatePhoto'])->name('profile.photo');
 
     // NOTIFIKASI PROGRAM KERJA
     Route::get('/notifikasi/{notifikasiProker}', [NotifikasiProkerController::class, 'show'])
