@@ -83,3 +83,126 @@
     }
 }
 
+
+/* =========================================
+   KEMUDI - PENYESUAIAN HALAMAN KAS
+   Menggunakan layout utama Laravel
+========================================= */
+
+/* Menghilangkan padding ganda dari layout */
+.kas-page.page-content {
+    width: 100%;
+    padding: 0;
+}
+
+/* Heading halaman */
+.kas-page .page-heading {
+    min-height: auto;
+    margin-bottom: 28px;
+    align-items: flex-start;
+}
+
+/* Jarak antara heading dan kartu ringkasan */
+.kas-page .summary-grid {
+    margin-bottom: 30px;
+}
+
+/* Area konten */
+.kas-page .content-grid {
+    align-items: start;
+}
+
+/* Kolom kanan */
+.kas-page .right-column {
+    min-width: 0;
+}
+
+/* Kartu ringkasan */
+.kas-page .summary-card {
+    min-width: 0;
+}
+
+/* Tabel transaksi */
+.kas-page .transactions-panel {
+    min-width: 0;
+}
+
+/* QRIS */
+.kas-page .qris-card {
+    min-width: 0;
+    gap: 10px;
+}
+
+/* Pesan notifikasi */
+.kas-page .flash-success,
+.kas-page .flash-error {
+    margin-bottom: 18px;
+}
+
+/* Responsif tablet */
+@media (max-width: 1200px) {
+    .kas-page .content-grid {
+        grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.9fr);
+        gap: 14px;
+    }
+
+    .kas-page .summary-grid {
+        gap: 12px;
+    }
+}
+
+/* Responsif mobile */
+@media (max-width: 900px) {
+    .kas-page .page-heading {
+        display: block;
+        margin-bottom: 24px;
+    }
+
+    .kas-page .heading-actions {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        padding-top: 16px;
+    }
+
+    .kas-page .summary-grid {
+        margin-bottom: 24px;
+    }
+
+    .kas-page .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile kecil */
+@media (max-width: 680px) {
+    .kas-page .heading-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .kas-page .heading-actions .period-form {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .kas-page .period-form select {
+        width: 100%;
+    }
+
+    .kas-page .heading-actions .btn {
+        width: 100%;
+    }
+
+    .kas-page .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kas-page .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kas-page .right-column {
+        grid-template-columns: 1fr;
+    }
+}
