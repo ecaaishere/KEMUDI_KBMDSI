@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ProgramKerja;
 use App\Http\Requests\StorePengajuanRequest;
 use App\Http\Requests\UpdatePengajuanRequest;
 use App\Models\Pengajuan;
@@ -25,7 +26,10 @@ class PengajuanController extends Controller
 {
     public function index(Request $request): View
     {
-        $status = in_array($request->query('status'), Pengajuan::STATUS, true) ? $request->query('status') : null;
+        $status = in_array($request->query('status'), Pengajuan::STATUS, true)
+            ? $request->query('status')
+            : null;
+
         $cari = trim((string) $request->query('q', ''));
 
         $items = Pengajuan::query()
@@ -35,7 +39,11 @@ class PengajuanController extends Controller
             ->paginate(3)
             ->withQueryString();
 
-        $jumlah = Pengajuan::query()->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
+        $jumlah = Pengajuan::query()
+            ->selectRaw('status, count(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
         $hitung = [
             'semua' => (int) $jumlah->sum(),
             'verifikasi' => (int) ($jumlah['verifikasi'] ?? 0),
@@ -49,7 +57,10 @@ class PengajuanController extends Controller
             'status' => $status,
             'cari' => $cari,
 
-            'programs' => array_keys(config('kemudi.program_kerja', [])),
+            // Mengambil daftar Program Kerja langsung dari database
+            'programs' => ProgramKerja::orderBy('nama')
+                ->pluck('nama')
+                ->toArray(),
 
             'default' => array_merge([
                 'tipe' => 'lpj',
@@ -65,10 +76,17 @@ class PengajuanController extends Controller
         $data = $request->validated();
         $berkas = $request->file('berkas');
 
+        // Mengambil data Program Kerja dari database
+        $program = ProgramKerja::where('nama', $data['program_kerja'])
+            ->firstOrFail();
+
         Pengajuan::create([
             'tipe' => $data['tipe'],
             'program_kerja' => $data['program_kerja'],
-            'departemen' => config('kemudi.program_kerja')[$data['program_kerja']] ?? null,
+
+            // Mengambil departemen dari divisi Program Kerja
+            'departemen' => $program->divisi,
+
             'tanggal_pelaksanaan' => $data['tanggal_pelaksanaan'],
             'ketua' => $data['ketua'],
             'keterangan' => $data['keterangan'] ?? null,
@@ -84,7 +102,11 @@ class PengajuanController extends Controller
 
     public function update(UpdatePengajuanRequest $request, Pengajuan $pengajuan): RedirectResponse
     {
-        abort_unless($pengajuan->status === 'revisi', 403, 'Hanya pengajuan berstatus revisi yang bisa diunggah ulang.');
+        abort_unless(
+            $pengajuan->status === 'revisi',
+            403,
+            'Hanya pengajuan berstatus revisi yang bisa diunggah ulang.'
+        );
 
         $berkas = $request->file('berkas');
         $lama = $pengajuan->berkas_path;
@@ -92,7 +114,7 @@ class PengajuanController extends Controller
         $pengajuan->update([
             'berkas_path' => $berkas->store('pengajuan'),
             'berkas_nama' => $berkas->getClientOriginalName(),
-            'status' => 'verifikasi',   // kembali masuk antrean di tahap yang sama
+            'status' => 'verifikasi',
             'catatan_penguji' => null,
             'catatan_revisi' => null,
         ]);
@@ -107,32 +129,49 @@ class PengajuanController extends Controller
 
     public function destroy(Pengajuan $pengajuan): RedirectResponse
     {
-        abort_unless($pengajuan->bisaDihapus(), 403, 'Pengajuan yang sudah disahkan tidak dapat dihapus.');
+        abort_unless(
+            $pengajuan->bisaDihapus(),
+            403,
+            'Pengajuan yang sudah disahkan tidak dapat dihapus.'
+        );
 
         if ($pengajuan->berkas_path) {
             Storage::delete($pengajuan->berkas_path);
         }
+
         $pengajuan->delete();
 
-        return redirect()->route('pengajuan.index')->with('sukses', 'Pengajuan berhasil dihapus.');
+        return redirect()->route('pengajuan.index')
+            ->with('sukses', 'Pengajuan berhasil dihapus.');
     }
 
     public function berkas(Pengajuan $pengajuan): StreamedResponse
     {
         $this->pastikanAda($pengajuan);
 
-        return Storage::response($pengajuan->berkas_path, $pengajuan->berkas_nama, ['Content-Type' => 'application/pdf']);
+        return Storage::response(
+            $pengajuan->berkas_path,
+            $pengajuan->berkas_nama,
+            ['Content-Type' => 'application/pdf']
+        );
     }
 
     public function unduh(Pengajuan $pengajuan): StreamedResponse
     {
         $this->pastikanAda($pengajuan);
 
-        return Storage::download($pengajuan->berkas_path, $pengajuan->berkas_nama);
+        return Storage::download(
+            $pengajuan->berkas_path,
+            $pengajuan->berkas_nama
+        );
     }
 
     private function pastikanAda(Pengajuan $pengajuan): void
     {
-        abort_unless($pengajuan->berkas_path && Storage::exists($pengajuan->berkas_path), 404, 'Berkas tidak ditemukan.');
+        abort_unless(
+            $pengajuan->berkas_path && Storage::exists($pengajuan->berkas_path),
+            404,
+            'Berkas tidak ditemukan.'
+        );
     }
 }
