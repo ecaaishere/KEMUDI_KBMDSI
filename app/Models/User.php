@@ -36,10 +36,12 @@ class User extends Authenticatable
     }
 
     // URL foto profil, null kalau belum upload
-    public function getFotoUrlAttribute(): ?string
-    {
-        return $this->foto ? asset('storage/' . $this->foto) : null;
-    }
+    public function getFotoUrlAttribute(): string
+{
+    return $this->foto
+        ? asset('storage/' . $this->foto)
+        : asset('images/jason-pratama.jpg');
+}
 
     // Teks "Masuk Sebagai" di halaman profil
     public function getJenisAkunAttribute(): string

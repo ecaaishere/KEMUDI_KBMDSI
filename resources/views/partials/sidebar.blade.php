@@ -1,4 +1,3 @@
-
 {{--
     Sidebar kiri. Di-include oleh layouts/app.blade.php.
     - Layar besar: menempel di kiri, lebar 259px.
@@ -36,8 +35,8 @@
         [
             'label' => 'Halaman Profil',
             'icon' => 'user',
-            'href' => '#',
-            'active' => false,
+            'href' => route('profile.show'),
+            'active' => request()->routeIs('profile.*'),
         ],
     ];
 @endphp
@@ -108,18 +107,18 @@
     {{-- INFORMASI USER --}}
     <div class="flex h-[50px] items-center gap-[11px] rounded-xl border border-slate-200 px-3.5">
 
-        <img
-            src="{{ asset($user['avatar']) }}"
-            alt="{{ $user['nama'] }}"
-            class="size-8 shrink-0 rounded-full bg-slate-200 object-cover">
+        @include('profile.avatar', [
+            'user' => $user,
+            'size' => 32
+        ])
 
         <div class="min-w-0">
             <p class="truncate text-[11px] font-bold leading-4 text-ink">
-                {{ $user['nama'] }}
+                {{ $user->name }}
             </p>
 
             <p class="truncate text-[9px] font-medium leading-3 text-[#a1aec1]">
-                {{ $user['jabatan'] }}
+                {{ $user->role === 'pengurus' ? 'BPI' : 'Anggota Departemen' }}
             </p>
         </div>
     </div>

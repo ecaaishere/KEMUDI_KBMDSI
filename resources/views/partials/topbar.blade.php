@@ -93,14 +93,13 @@
         {{-- Profil pengguna --}}
         <div class="flex items-center gap-2 sm:-ml-[3px]">
 
-            <img
-                src="{{ asset($user['avatar']) }}"
-                alt="{{ $user['nama'] }}"
-                class="size-5 rounded-full bg-slate-200 object-cover"
-            >
+            @include('profile.avatar', [
+                'user' => $user,
+                'size' => 20
+            ])
 
             <span class="hidden text-[11px] font-bold text-ink sm:block">
-                {{ $user['nama'] }}
+                 {{ $user->name }}
             </span>
 
         </div>
