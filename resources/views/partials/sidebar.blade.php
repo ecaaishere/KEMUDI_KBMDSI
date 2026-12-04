@@ -1,4 +1,3 @@
-
 {{--
     Sidebar kiri. Di-include oleh layouts/app.blade.php.
     - Layar besar: menempel di kiri, lebar 259px.
@@ -36,8 +35,8 @@
         [
             'label' => 'Halaman Profil',
             'icon' => 'user',
-            'href' => '#',
-            'active' => false,
+            'href' => route('profile.show'),
+            'active' => request()->routeIs('profile.*'),
         ],
     ];
 @endphp

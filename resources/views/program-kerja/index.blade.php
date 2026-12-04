@@ -193,43 +193,85 @@
         max-width: 100%;
     }
 
-    .program-modal-backdrop {
+    /* MODAL TAMBAH / EDIT PROGRAM KERJA */
+    #programModal.modal-backdrop {
         display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 2100;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(15, 30, 23, 0.55);
+        overflow-y: auto;
     }
 
-    .program-modal-backdrop.open {
+    #programModal.modal-backdrop.open {
         display: flex;
     }
 
-    @media (max-width: 768px) {
-        .page-heading {
-            flex-wrap: wrap;
-        }
-
-        .heading-actions {
-            flex-wrap: wrap;
-        }
-
-        .table-wrap {
-            overflow-x: auto;
-        }
+    #programModal .modal {
+        width: 100%;
+        max-width: 650px;
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+        background: white;
+        border-radius: 14px;
     }
 
-    @media (max-width: 400px) {
-        .sop-modal-content {
-            padding: 12px;
-        }
+    #programModal {
+    pointer-events: none;
+}
 
-        .sop-contact-grid,
-        .sop-hours-grid {
-            gap: 6px;
-        }
+#programModal.open {
+    pointer-events: auto;
+}
 
-        .sop-contact-card {
-            padding: 8px;
-        }
+#programModal .modal {
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+#programModal input,
+#programModal select,
+#programModal button {
+    pointer-events: auto;
+}
+
+    body.modal-open {
+        overflow: hidden;
     }
-</style>
+
+        @media (max-width: 768px) {
+            .page-heading {
+                flex-wrap: wrap;
+            }
+
+            .heading-actions {
+                flex-wrap: wrap;
+            }
+
+            .table-wrap {
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .sop-modal-content {
+                padding: 12px;
+            }
+
+            .sop-contact-grid,
+            .sop-hours-grid {
+                gap: 6px;
+            }
+
+            .sop-contact-card {
+                padding: 8px;
+            }
+        }
+    </style>
 
 <div class="content proker-page">
 
@@ -253,7 +295,7 @@
                 ⇩ <span>Ekspor Rekap (XLS / PDF)</span>
             </button>
 
-            <button class="btn btn-primary" onclick="openCreate()">
+            <button type="button" class="btn btn-primary" onclick="openCreate()">
                 ＋ <span>Tambah Proker Baru</span>
             </button>
         </div>
@@ -524,7 +566,7 @@
 
 {{-- MODAL TAMBAH / EDIT PROGRAM KERJA --}}
 <div class="modal-backdrop" id="programModal" aria-hidden="true">
-    <div class="modal">
+    <div class="modal" onclick="event.stopPropagation()">
         <div class="modal-head">
             <div>
                 <h2 id="modalTitle">Tambah Program Kerja</h2>
@@ -536,8 +578,7 @@
 
         <form id="programForm" method="POST" action="{{ route('program-kerja.store') }}">
             @csrf
-            <input type="hidden" name="_method" id="formMethod" value="POST">
-
+            <input type="hidden" name="_method" id="formMethod" value="">
             <div class="form-grid">
                 <label>Kode Program
                     <input name="kode" id="f_kode" placeholder="Contoh: KL-01">
@@ -672,7 +713,7 @@
 |--------------------------------------------------------------------------
 | Mengikuti URI route program-kerja yang digunakan pada aplikasi.
 */
-const baseUrl = @json(url('/program-kerja'));
+const baseUrl = @json(url('/manajemen-proker'));
 
 /* MODAL SOP */
 function openSopModal() {
@@ -754,9 +795,14 @@ function openEdit(p) {
 
 /* TAMPILKAN MODAL PROGRAM */
 function showModal() {
-    document.getElementById('programModal').classList.add('open');
-    document.getElementById('programModal').setAttribute('aria-hidden', 'false');
+    const modal = document.getElementById('programModal');
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
+
+    // Hindari fokus otomatis ke input tanggal
+    document.activeElement.blur();
 }
 
 /* TUTUP MODAL PROGRAM */
